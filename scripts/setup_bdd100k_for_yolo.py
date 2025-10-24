@@ -81,8 +81,10 @@ def setup_bdd100k(src_images_dir, src_labels_dir, yolo_config_fp):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Set up BDD100K dataset for YOLO training.")
-    parser.add_argument("--images_dir", type=str, required=True, help="Path to BDD100K images directory.")
-    parser.add_argument("--labels_dir", type=str, required=True, help="Path to BDD100K labels directory.")
+    parser.add_argument("--images_dir", type=str, required=True, 
+                        help="Path to BDD100K images directory. E.g., 'bdd100k_images_100k/bdd100k/bdd100k/images'.")
+    parser.add_argument("--labels_dir", type=str, required=True, 
+                        help="Path to BDD100K labels directory. E.g., 'bdd100k_labels_release/bdd100k/labels'.")
     parser.add_argument("--yolo_config_fp", type=str, default="configs/ultralytics/datasets/bdd100k.yaml", 
                         help="Path to YOLO dataset config file.")
     args = parser.parse_args()
